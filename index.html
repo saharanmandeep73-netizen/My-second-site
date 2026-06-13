@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Best Friend ✨</title>
+    <style>
+        /* Background aur Theme Settings */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffeef8, #ffd3eb);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Floating Emojis Container */
+        .emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emoji {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Content Styling */
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #6c757d;
+            margin-bottom: 40px;
+        }
+
+        /* Photo Gallery Grid */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transform: rotate(calc(var(--r, 0) * 1deg));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            max-width: 280px;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 15px 30px rgba(214, 51, 132, 0.2);
+            z-index: 3;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .photo-caption {
+            margin-top: 12px;
+            font-weight: 600;
+            color: #e83e8c;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Emojis yahan float karenge -->
+    <div class="emoji-container" id="emojiContainer"></div>
+
+    <!-- Website ka Content -->
+    <div class="content">
+        <h1>✨💖ISHAA💖✨</h1>
+        <p class="subtitle">A little corner of the internet just for you...</p>
+
+        <div class="gallery">
+            <!-- Photo 1 -->
+            <div class="photo-card" style="--r: -3;">
+                <!-- Apni photo ka link niche lagaye -->
+                <img src="https://i.ibb.co/MdH5Nw8/Snapchat-357428518.jpg" alt="Snapchat-357428518" border="0"></a>"">
+                <div class="photo-caption">Prettiest Smile! ❤️</div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="photo-card" style="--r: 2;">
+                <!-- Apni photo ka link niche lagaye -->
+                <img src="https://i.ibb.co/cKHL5J5B/Snapchat-1217756519.jpg" alt="Snapchat-1217756519" border="0"></a>
+                <div class="photo-caption">Pure Magic ✨</div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="photo-card" style="--r: -1;">
+                <!-- Apni photo ka link niche lagaye -->
+                <a href="https://ibb.co/chwsrsXv"><img src="https://i.ibb.co/JjqSsSFd/Snapchat-950557279.jpg" alt="Snapchat-950557279" border="0"></a>
+                <div class="photo-caption">Best Human 💖</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Floating Emojis ke liye -->
+    <script>
+        const emojis = ['❤️', '💖', '✨', '🌸', '💕', '🥰', '🌹'];
+        const container = document.getElementById('emojiContainer');
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji');
+            
+            // Randomly ek emoji select karein
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Screen par random left position
+            emoji.style.left = Math.random() * 100 + 'vw';
+            
+            // Random speed aur size
+            const duration = Math.random() * 3 + 4; // 4s se 7s tak
+            emoji.style.animationDuration = duration + 's';
+            emoji.style.fontSize = Math.random() * 15 + 20 + 'px'; // 20px se 35px tak
+            
+            container.appendChild(emoji);
+
+            // Animation khatam hone par emoji delete karein takki browser slow na ho
+            setTimeout(() => {
+                emoji.remove();
+            }, duration * 1000);
+        }
+
+        // Har 300ms (0.3 seconds) mein ek naya emoji banega
+        setInterval(createEmoji, 300);
+    </script>
+
+</body>
+</html>
